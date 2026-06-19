@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiences — TGV Worldwide Holidays</title>
+  <meta name="description" content="Explore TGV's curated travel experiences — luxury honeymoons, private escapes, family holidays, adventure tours, corporate travel, and cruise experiences.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Experiences — TGV Worldwide Holidays">
+  <meta property="og:description" content="Luxury honeymoons, private escapes, family holidays, adventure tours, corporate travel, and cruise experiences.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <style>
+    .exp-detail-card { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; padding:4rem 0; border-bottom:1px solid var(--color-border); }
+    .exp-detail-card:last-child { border-bottom:none; }
+    .exp-detail-card.reverse .exp-detail-image { order:2; }
+    .exp-detail-card.reverse .exp-detail-content { order:1; }
+    .exp-detail-image { border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-lg); }
+    .exp-detail-image img { width:100%; height:400px; object-fit:cover; transition:transform var(--transition-slow); }
+    .exp-detail-card:hover .exp-detail-image img { transform:scale(1.03); }
+    .exp-tag { display:inline-block; padding:0.25rem 0.75rem; border-radius:var(--radius-full); background:var(--color-gold-light); color:var(--color-primary); font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1rem; }
+    .exp-features { list-style:none; margin:1.5rem 0; }
+    .exp-features li { display:flex; align-items:center; gap:0.5rem; color:var(--color-text-muted); font-size:0.9375rem; margin-bottom:0.625rem; font-weight:300; }
+    .exp-features li::before { content:'✓'; color:var(--color-accent); font-weight:700; }
+    @media(max-width:767px) { .exp-detail-card { grid-template-columns:1fr; gap:1.5rem; } .exp-detail-card.reverse .exp-detail-image { order:0; } .exp-detail-card.reverse .exp-detail-content { order:0; } }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg" alt="TGV Worldwide Holidays Logo"></a>
+      <ul class="nav-links">
+        <li><a href="experiences.html" class="active">Experiences</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="customize-journey.html">Customize</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="payment.html" class="btn btn-outline btn-sm">Pay Now</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Plan Your Journey</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="mobileNav">
+    <a href="experiences.html">Experiences</a><a href="destinations.html">Destinations</a><a href="customize-journey.html">Customize</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="payment.html" class="btn btn-primary" style="margin-top:1rem">Pay Now</a>
+  </div>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb" style="display:flex;gap:0.5rem;justify-content:center;margin-bottom:2rem;color:rgba(255,255,255,0.7);font-size:0.875rem;position:relative">
+        <a href="index.html" style="color:var(--color-gold)">Home</a><span style="color:rgba(255,255,255,0.4)">/</span><span>Experiences</span>
+      </nav>
+      <p class="page-hero-eyebrow">What We Offer</p>
+      <h1 class="page-hero-title">Extraordinary<br>Travel Experiences</h1>
+      <p class="page-hero-desc">From intimate honeymoon escapes to thrilling adventure tours — every TGV experience is meticulously crafted to exceed expectations.</p>
+    </div>
+  </section>
+
+  <!-- ── EXPERIENCES DETAIL ── -->
+  <section class="section-pad bg-cream">
+    <div class="container">
+
+      <!-- Luxury Honeymoon -->
+      <div class="exp-detail-card reveal" id="honeymoon">
+        <div class="exp-detail-image">
+          <img src="assets/images/exp-1.png" alt="Luxury Honeymoon - private villa with infinity pool overlooking the ocean" loading="lazy">
+        </div>
+        <div class="exp-detail-content">
+          <span class="exp-tag">Romance</span>
+          <h2 class="section-title" style="margin-bottom:1rem">Luxury Honeymoon</h2>
+          <p style="color:var(--color-text-muted);font-weight:300;line-height:1.8;margin-bottom:0.5rem">Begin your forever with an unforgettable journey curated exclusively for two. Private villas, secluded beaches, candlelit dinners under the stars — every moment designed for romance.</p>
+          <ul class="exp-features">
+            <li>Private overwater or clifftop villas</li>
+            <li>Couples spa and wellness experiences</li>
+            <li>Sunset cruises and private dining</li>
+            <li>Complimentary room upgrades &amp; decorations</li>
+            <li>24/7 honeymoon concierge service</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Plan My Honeymoon</a>
+        </div>
+      </div>
+
+      <!-- Private Escapes -->
+      <div class="exp-detail-card reverse reveal" id="private">
+        <div class="exp-detail-image">
+          <img src="assets/images/exp-2.png" alt="Private Escapes - exclusive access to hidden gem locations" loading="lazy">
+        </div>
+        <div class="exp-detail-content">
+          <span class="exp-tag">Exclusive</span>
+          <h2 class="section-title" style="margin-bottom:1rem">Private Escapes</h2>
+          <p style="color:var(--color-text-muted);font-weight:300;line-height:1.8;margin-bottom:0.5rem">Exclusive access to hidden gems that most travelers never discover. For those who value privacy, intimacy, and the extraordinary.</p>
+          <ul class="exp-features">
+            <li>Private island and villa stays</li>
+            <li>Exclusive-access cultural experiences</li>
+            <li>Private guided tours and transfers</li>
+            <li>Bespoke dining at hidden venues</li>
+            <li>Personal photography sessions</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+        </div>
+      </div>
+
+      <!-- Family Holidays -->
+      <div class="exp-detail-card reveal" id="family">
+        <div class="exp-detail-image">
+          <img src="assets/images/hero-3.png" alt="Family Holidays - fun and memorable experiences for all ages" loading="lazy">
+        </div>
+        <div class="exp-detail-content">
+          <span class="exp-tag">Family</span>
+          <h2 class="section-title" style="margin-bottom:1rem">Family Holidays</h2>
+          <p style="color:var(--color-text-muted);font-weight:300;line-height:1.8;margin-bottom:0.5rem">Perfectly crafted journeys that delight every member of the family — from toddlers to grandparents. Fun, educational, and utterly memorable.</p>
+          <ul class="exp-features">
+            <li>Family-friendly resorts and accommodations</li>
+            <li>Age-appropriate activities for all</li>
+            <li>Kid-safe adventure experiences</li>
+            <li>Cultural and educational tours</li>
+            <li>Family concierge and airport assistance</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Plan Family Trip</a>
+        </div>
+      </div>
+
+      <!-- Adventure Tours -->
+      <div class="exp-detail-card reverse reveal" id="adventure">
+        <div class="exp-detail-image">
+          <img src="assets/images/col-2.png" alt="Adventure Tours - thrilling journeys with premium comfort" loading="lazy">
+        </div>
+        <div class="exp-detail-content">
+          <span class="exp-tag">Adventure</span>
+          <h2 class="section-title" style="margin-bottom:1rem">Adventure Tours</h2>
+          <p style="color:var(--color-text-muted);font-weight:300;line-height:1.8;margin-bottom:0.5rem">Thrilling journeys for the bold and the brave — without compromising on comfort or safety. Push your limits while TGV handles every logistical detail.</p>
+          <ul class="exp-features">
+            <li>Trekking, safaris, and wilderness expeditions</li>
+            <li>Scuba diving and water sports packages</li>
+            <li>Mountain climbing and high-altitude treks</li>
+            <li>Expert guides and safety equipment</li>
+            <li>Luxury base camps and lodges</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Book Adventure</a>
+        </div>
+      </div>
+
+      <!-- Corporate Travel -->
+      <div class="exp-detail-card reveal" id="corporate">
+        <div class="exp-detail-image">
+          <img src="assets/images/hero-1.png" alt="Corporate Travel - seamless executive travel arrangements" loading="lazy">
+        </div>
+        <div class="exp-detail-content">
+          <span class="exp-tag">Business</span>
+          <h2 class="section-title" style="margin-bottom:1rem">Corporate Travel</h2>
+          <p style="color:var(--color-text-muted);font-weight:300;line-height:1.8;margin-bottom:0.5rem">Seamless, efficient, and impressive executive travel management for businesses of all sizes. From team retreats to conference trips — we make business travel effortless.</p>
+          <ul class="exp-features">
+            <li>Business class flights and executive lounges</li>
+            <li>5-star conference and retreat venues</li>
+            <li>Airport limousine and VIP transfers</li>
+            <li>Team building and incentive travel</li>
+            <li>Dedicated corporate account manager</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Corporate Enquiry</a>
+        </div>
+      </div>
+
+      <!-- Cruise Experiences -->
+      <div class="exp-detail-card reverse reveal" id="cruise">
+        <div class="exp-detail-image">
+          <img src="assets/images/dest-1.png" alt="Cruise Experiences - sailing the world's most beautiful waters" loading="lazy">
+        </div>
+        <div class="exp-detail-content">
+          <span class="exp-tag">Cruise</span>
+          <h2 class="section-title" style="margin-bottom:1rem">Cruise Experiences</h2>
+          <p style="color:var(--color-text-muted);font-weight:300;line-height:1.8;margin-bottom:0.5rem">Sail the world's most beautiful waters in style. From Mediterranean rivieras to Caribbean paradises — our cruise packages offer luxury, adventure, and discovery.</p>
+          <ul class="exp-features">
+            <li>Luxury cruise line partnerships</li>
+            <li>Shore excursion planning at every port</li>
+            <li>Cabin upgrades and special amenities</li>
+            <li>Pre and post-cruise hotel stays</li>
+            <li>Visa and documentation assistance</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary">Plan Cruise Trip</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="section-pad bg-primary">
+    <div class="container text-center">
+      <h2 class="section-title text-white reveal">Can't Decide? We'll Help.</h2>
+      <p class="reveal delay-1" style="color:rgba(255,255,255,0.8);font-size:1.125rem;max-width:500px;margin-inline:auto;margin-bottom:2.5rem;font-weight:300;margin-top:1rem">Talk to our travel experts and let us design the perfect experience just for you.</p>
+      <a href="contact.html" class="btn btn-white btn-lg reveal delay-2">Speak to an Expert</a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-logo"><img src="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg" alt="TGV Worldwide Holidays"></div><p class="footer-tagline">Crafting extraordinary travel experiences with elegance and precision since 2009.</p></div>
+        <div><h4 class="footer-heading">Quick Links</h4><ul class="footer-links"><li><a href="experiences.html">Experiences</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="customize-journey.html">Customize</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Experiences</h4><ul class="footer-links"><li><a href="#honeymoon">Luxury Honeymoon</a></li><li><a href="#private">Private Escapes</a></li><li><a href="#family">Family Holidays</a></li><li><a href="#adventure">Adventure Tours</a></li><li><a href="#corporate">Corporate Travel</a></li><li><a href="#cruise">Cruise Experiences</a></li></ul></div>
+        <div><h4 class="footer-heading">Connect</h4><ul class="footer-links"><li><a href="mailto:info@tgvholidays.com">info@tgvholidays.com</a></li><li><a href="tel:+919999999999">+91 99999 99999</a></li><li><a href="contact.html">Send a Message</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 TGV Worldwide Holidays Pvt. Ltd. All rights reserved.</p>
+        <nav class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919999999999" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.535 5.849L.06 23.4l5.731-1.5A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.91 0-3.694-.498-5.241-1.37l-.376-.22-3.409.893.908-3.316-.244-.394A9.95 9.95 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg></button>
+  <div class="toast" id="toast" role="alert"><div class="toast-title" id="toastTitle"></div><div class="toast-msg" id="toastMsg"></div></div>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

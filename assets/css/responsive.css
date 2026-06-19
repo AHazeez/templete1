@@ -1,0 +1,237 @@
+/* ============================================================
+   TGV WORLDWIDE HOLIDAYS — responsive.css
+   Media Queries & Responsive Layout Overrides
+   ============================================================ */
+
+/* ---- Large Desktop (1280px+) ---- */
+@media (min-width: 1280px) {
+  :root { --container-px: 2rem; }
+}
+
+/* ---- Desktop (1024px - 1279px) ---- */
+@media (max-width: 1279px) {
+  .hero-title { font-size: 4.5rem; }
+}
+
+/* ---- Tablet Landscape (1023px and below) ---- */
+@media (max-width: 1023px) {
+
+  /* Nav */
+  .nav-links,
+  .nav-actions { display: none; }
+
+  .nav-hamburger { display: flex; }
+
+  .nav-mobile {
+    display: flex;
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 7rem;
+    padding-bottom: 4rem;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .hero-desc {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-images {
+    height: 400px;
+  }
+
+  .hero-img-main  { width: 60%; }
+  .hero-img-secondary { width: 50%; }
+  .hero-img-accent { width: 40%; }
+
+  /* About */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-badge {
+    bottom: -1.5rem;
+    left: -1rem;
+  }
+
+  /* Contact */
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  /* Stats */
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- Tablet Portrait (767px and below) ---- */
+@media (max-width: 767px) {
+
+  /* Typography scale */
+  .page-hero { padding: 8rem 0 4rem; }
+
+  .section-pad { padding-block: 4rem; }
+  .section-pad-sm { padding-block: 3rem; }
+
+  /* Hero */
+  .hero-images { display: none; }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  /* Grids */
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-6-cols { grid-template-columns: 1fr 1fr; }
+
+  /* Experience grid */
+  .experience-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Destination grid */
+  .destination-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Gallery grid */
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Customize */
+  .customize-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* CTA Banner */
+  .cta-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  /* Feature cards */
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Form row */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Payment options */
+  .payment-options {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stats */
+  .stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---- Mobile (479px and below) ---- */
+@media (max-width: 479px) {
+
+  :root { --container-px: 1.25rem; }
+
+  .hero-title { font-size: 2.75rem; }
+
+  .page-hero-title { font-size: 2.25rem; }
+
+  .section-title { font-size: 1.875rem; }
+
+  .experience-grid,
+  .destination-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-number { font-size: 2.25rem; }
+
+  .btn-lg {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-mobile a {
+    font-size: 1.5rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .whatsapp-float,
+  .back-to-top {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .back-to-top {
+    bottom: 5rem;
+  }
+
+  .form-card { padding: 1.5rem; }
+
+  .about-badge {
+    position: static;
+    margin-top: 1.5rem;
+    max-width: 100%;
+  }
+}
+
+/* ---- Print ---- */
+@media print {
+  #navbar,
+  .whatsapp-float,
+  .back-to-top,
+  .nav-mobile { display: none; }
+
+  body { background: #fff; }
+
+  .hero { min-height: auto; padding: 2rem 0; }
+
+  * { animation: none !important; transition: none !important; }
+}

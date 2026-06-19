@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — TGV Worldwide Holidays</title>
+  <meta name="description" content="Explore our gallery of stunning travel photography — luxury destinations, extraordinary experiences, and unforgettable moments captured by TGV Worldwide Holidays.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Gallery — TGV Worldwide Holidays">
+  <meta property="og:description" content="Visual journeys through stunning destinations and extraordinary travel moments.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <style>
+    .gallery-masonry { columns: 3; column-gap: 1rem; }
+    .gallery-masonry .gallery-item { break-inside: avoid; margin-bottom: 1rem; }
+    .gallery-masonry .gallery-item img { width: 100%; height: auto; aspect-ratio: auto; }
+    @media(max-width:767px) { .gallery-masonry { columns: 2; } }
+    @media(max-width:479px) { .gallery-masonry { columns: 1; } }
+    .gallery-filter-bar { display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; margin-bottom:3rem; }
+    .gallery-filter-btn { padding:0.5rem 1.5rem; border-radius:var(--radius-full); border:2px solid var(--color-border); background:#fff; color:var(--color-text); font-size:0.875rem; font-weight:500; cursor:pointer; transition:all var(--transition-fast); font-family:var(--font-sans); }
+    .gallery-filter-btn:hover, .gallery-filter-btn.active { border-color:var(--color-primary); background:var(--color-primary); color:#fff; }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg" alt="TGV Worldwide Holidays Logo"></a>
+      <ul class="nav-links">
+        <li><a href="experiences.html">Experiences</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="customize-journey.html">Customize</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="payment.html" class="btn btn-outline btn-sm">Pay Now</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Plan Your Journey</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="mobileNav">
+    <a href="experiences.html">Experiences</a><a href="destinations.html">Destinations</a><a href="customize-journey.html">Customize</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="payment.html" class="btn btn-primary" style="margin-top:1rem">Pay Now</a>
+  </div>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb" style="display:flex;gap:0.5rem;justify-content:center;margin-bottom:2rem;color:rgba(255,255,255,0.7);font-size:0.875rem;position:relative">
+        <a href="index.html" style="color:var(--color-gold)">Home</a><span style="color:rgba(255,255,255,0.4)">/</span><span>Gallery</span>
+      </nav>
+      <p class="page-hero-eyebrow">Visual Journeys</p>
+      <h1 class="page-hero-title">Moments Captured<br>Around the World</h1>
+      <p class="page-hero-desc">A visual collection of the extraordinary destinations, experiences, and moments we've curated for our travelers.</p>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section class="section-pad bg-cream">
+    <div class="container">
+      <!-- Filters -->
+      <div class="gallery-filter-bar reveal">
+        <button class="gallery-filter-btn active" data-filter="all">All</button>
+        <button class="gallery-filter-btn" data-filter="destinations">Destinations</button>
+        <button class="gallery-filter-btn" data-filter="experiences">Experiences</button>
+        <button class="gallery-filter-btn" data-filter="nature">Nature</button>
+        <button class="gallery-filter-btn" data-filter="culture">Culture</button>
+      </div>
+
+      <!-- Masonry Grid -->
+      <div class="gallery-masonry" id="galleryGrid">
+
+        <div class="gallery-item reveal" data-category="destinations"
+             data-lightbox="assets/images/dest-1.png" data-alt="Maldives overwater villa">
+          <img src="assets/images/dest-1.png" alt="Maldives — crystal blue lagoons and overwater villas" loading="lazy">
+          <div class="gallery-item-overlay">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal delay-1" data-category="experiences"
+             data-lightbox="assets/images/exp-1.png" data-alt="Luxury honeymoon experience">
+          <img src="assets/images/exp-1.png" alt="Luxury honeymoon experience in a private villa" loading="lazy">
+          <div class="gallery-item-overlay">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal delay-2" data-category="nature"
+             data-lightbox="assets/images/hero-1.png" data-alt="Luxury hotel with mountain view">
+          <img src="assets/images/hero-1.png" alt="Breathtaking mountain resort view" loading="lazy">
+          <div class="gallery-item-overlay">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="culture"
+             data-lightbox="assets/images/col-1.png" data-alt="Cultural journey and exploration">
+          <img src="assets/images/col-1.png" alt="Cultural exploration in ancient city" loading="lazy">
+          <div class="gallery-item-overlay">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal delay-1" data-category="destinations"
+             data-lightbox="assets/images/dest-2.png" data-alt="Switzerland Alps scenery">
+          <img src="assets/images/dest-2.png" alt="Switzerland — snow-capped Alps and charming villages" loading="lazy">
+          <div class="gallery-item-overlay">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal delay-2" data-category="experiences"
+             data-lightbox="assets/images/exp-2.png" data-alt="Private escape exclusive location">
+          <img src="assets/images/exp-2.png" alt="Private escape at an exclusive hidden location" loading="lazy">
+          <div class="gallery-item-overlay">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="nature"
+             data-lightbox="assets/images/hero-2.png" data-alt="Elegant travel accessories">
+          <img src="assets/images/hero-2.png" alt="Elegant travel setting and accessories" loading="lazy">
+          <div class="gallery-item-overlay">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal delay-1" data-category="culture"
+             data-lightbox="assets/images/hero-3.png" data-alt="Beautiful villa and scenery">
+          <img src="assets/images/hero-3.png" alt="Elegant villa with panoramic scenery" loading="lazy">
+          <div class="gallery-item-overlay">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal delay-2" data-category="destinations"
+             data-lightbox="assets/images/story-1.png" data-alt="Travel story and memories">
+          <img src="assets/images/story-1.png" alt="Memories and stories from a beautiful journey" loading="lazy">
+          <div class="gallery-item-overlay">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-category="experiences"
+             data-lightbox="assets/images/col-2.png" data-alt="Adventure tour experience">
+          <img src="assets/images/col-2.png" alt="Thrilling adventure tour experience in the wilderness" loading="lazy">
+          <div class="gallery-item-overlay">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LIGHTBOX ── -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  </div>
+
+  <!-- ── CTA ── -->
+  <section class="section-pad bg-primary">
+    <div class="container text-center">
+      <h2 class="section-title text-white reveal">Inspired by What You See?</h2>
+      <p class="reveal delay-1" style="color:rgba(255,255,255,0.8);font-size:1.125rem;max-width:500px;margin-inline:auto;margin-bottom:2.5rem;font-weight:300;margin-top:1rem">Let us create these moments for you. Your extraordinary journey awaits.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="contact.html" class="btn btn-white btn-lg reveal delay-2">Plan My Journey</a>
+        <a href="customize-journey.html" class="btn btn-outline btn-lg reveal delay-3" style="border-color:rgba(255,255,255,0.5);color:#fff">Customize Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-logo"><img src="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg" alt="TGV Worldwide Holidays"></div><p class="footer-tagline">Crafting extraordinary travel experiences with elegance and precision since 2009.</p></div>
+        <div><h4 class="footer-heading">Quick Links</h4><ul class="footer-links"><li><a href="experiences.html">Experiences</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="customize-journey.html">Customize</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul class="footer-links"><li><a href="experiences.html">Luxury Honeymoon</a></li><li><a href="experiences.html">Family Holidays</a></li><li><a href="experiences.html">Adventure Tours</a></li><li><a href="experiences.html">Corporate Travel</a></li><li><a href="payment.html">Pay &amp; Book</a></li></ul></div>
+        <div><h4 class="footer-heading">Connect</h4><ul class="footer-links"><li><a href="mailto:info@tgvholidays.com">info@tgvholidays.com</a></li><li><a href="tel:+919999999999">+91 99999 99999</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 TGV Worldwide Holidays Pvt. Ltd. All rights reserved.</p>
+        <nav class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919999999999" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.535 5.849L.06 23.4l5.731-1.5A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.91 0-3.694-.498-5.241-1.37l-.376-.22-3.409.893.908-3.316-.244-.394A9.95 9.95 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg></button>
+  <div class="toast" id="toast" role="alert"><div class="toast-title" id="toastTitle"></div><div class="toast-msg" id="toastMsg"></div></div>
+
+  <script src="assets/js/main.js" defer></script>
+  <script>
+    // Gallery filter
+    document.querySelectorAll('.gallery-filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.gallery-filter-btn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('#galleryGrid .gallery-item').forEach(function(item) {
+          item.style.display = (filter === 'all' || item.getAttribute('data-category') === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

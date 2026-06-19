@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize Your Journey — TGV Worldwide Holidays</title>
+  <meta name="description" content="Design your perfect personalized travel itinerary with TGV Worldwide Holidays. Choose your destination, style, budget, and let us craft your dream journey.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Customize Your Journey — TGV Worldwide Holidays">
+  <meta property="og:description" content="Design your perfect personalized travel itinerary — choose destination, style, dates and budget.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <style>
+    .step-indicator { display:flex; align-items:center; justify-content:center; gap:0; margin-bottom:3rem; flex-wrap:wrap; }
+    .step-item { display:flex; flex-direction:column; align-items:center; gap:0.5rem; }
+    .step-circle { width:3rem; height:3rem; border-radius:50%; background:var(--color-border); color:var(--color-text-muted); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; transition:all var(--transition-base); border:2px solid transparent; }
+    .step-item.active .step-circle { background:var(--color-primary); color:#fff; }
+    .step-item.done .step-circle { background:var(--color-accent); color:#fff; }
+    .step-label { font-size:0.75rem; color:var(--color-text-muted); font-weight:500; text-align:center; max-width:80px; }
+    .step-item.active .step-label { color:var(--color-primary); font-weight:600; }
+    .step-connector { width:4rem; height:2px; background:var(--color-border); margin-bottom:1.5rem; }
+    @media(max-width:479px) { .step-connector { width:2rem; } }
+    .selector-group { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:0.75rem; margin:1rem 0 2rem; }
+    .selector-card { border:2px solid var(--color-border); border-radius:var(--radius-md); padding:1.25rem 1rem; text-align:center; cursor:pointer; transition:all var(--transition-fast); background:#fff; }
+    .selector-card:hover { border-color:var(--color-primary); background:rgba(90,19,109,0.04); }
+    .selector-card.selected { border-color:var(--color-primary); background:rgba(90,19,109,0.08); }
+    .selector-card-icon { font-size:2rem; margin-bottom:0.5rem; }
+    .selector-card-label { font-size:0.875rem; font-weight:500; color:var(--color-text); }
+    .builder-section { background:#fff; border-radius:var(--radius-lg); padding:2.5rem; box-shadow:var(--shadow-sm); border:1px solid var(--color-border); margin-bottom:1.5rem; }
+    .builder-section-title { font-family:var(--font-serif); font-size:1.5rem; color:var(--color-primary); margin-bottom:0.5rem; }
+    .builder-section-desc { color:var(--color-text-muted); font-size:0.9375rem; font-weight:300; margin-bottom:1.5rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg" alt="TGV Worldwide Holidays Logo"></a>
+      <ul class="nav-links">
+        <li><a href="experiences.html">Experiences</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="customize-journey.html" class="active">Customize</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="payment.html" class="btn btn-outline btn-sm">Pay Now</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Plan Your Journey</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="mobileNav">
+    <a href="experiences.html">Experiences</a><a href="destinations.html">Destinations</a><a href="customize-journey.html">Customize</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="payment.html" class="btn btn-primary" style="margin-top:1rem">Pay Now</a>
+  </div>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb" style="display:flex;gap:0.5rem;justify-content:center;margin-bottom:2rem;color:rgba(255,255,255,0.7);font-size:0.875rem;position:relative">
+        <a href="index.html" style="color:var(--color-gold)">Home</a><span style="color:rgba(255,255,255,0.4)">/</span><span>Customize Journey</span>
+      </nav>
+      <p class="page-hero-eyebrow">Tailored for You</p>
+      <h1 class="page-hero-title">Design Your<br><em>Perfect Journey</em></h1>
+      <p class="page-hero-desc">Every great journey begins with a single choice. Tell us your dream and our expert curators will craft it into reality — within 24 hours.</p>
+    </div>
+  </section>
+
+  <!-- ── JOURNEY BUILDER ── -->
+  <section class="section-pad bg-cream">
+    <div class="container" style="max-width:900px">
+
+      <!-- Step Indicator -->
+      <div class="step-indicator reveal">
+        <div class="step-item active" id="step1Indicator">
+          <div class="step-circle">1</div>
+          <span class="step-label">Destination</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item" id="step2Indicator">
+          <div class="step-circle">2</div>
+          <span class="step-label">Style</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item" id="step3Indicator">
+          <div class="step-circle">3</div>
+          <span class="step-label">Dates &amp; Budget</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item" id="step4Indicator">
+          <div class="step-circle">4</div>
+          <span class="step-label">Submit</span>
+        </div>
+      </div>
+
+      <form id="journeyForm" novalidate>
+
+        <!-- ── Step 1: Destination ── -->
+        <div id="step1" class="reveal">
+          <div class="builder-section">
+            <h2 class="builder-section-title">Where Would You Like to Go?</h2>
+            <p class="builder-section-desc">Select your dream destination or type a custom one below.</p>
+            <div class="selector-group" id="destSelector">
+              <div class="selector-card" data-value="Maldives"><div class="selector-card-icon">🏝️</div><div class="selector-card-label">Maldives</div></div>
+              <div class="selector-card" data-value="Switzerland"><div class="selector-card-icon">🏔️</div><div class="selector-card-label">Switzerland</div></div>
+              <div class="selector-card" data-value="Japan"><div class="selector-card-icon">🗾</div><div class="selector-card-label">Japan</div></div>
+              <div class="selector-card" data-value="Italy"><div class="selector-card-icon">🇮🇹</div><div class="selector-card-label">Italy</div></div>
+              <div class="selector-card" data-value="Bali"><div class="selector-card-icon">🌺</div><div class="selector-card-label">Bali</div></div>
+              <div class="selector-card" data-value="Dubai"><div class="selector-card-icon">🌆</div><div class="selector-card-label">Dubai</div></div>
+              <div class="selector-card" data-value="France"><div class="selector-card-icon">🗼</div><div class="selector-card-label">France</div></div>
+              <div class="selector-card" data-value="Thailand"><div class="selector-card-icon">🏯</div><div class="selector-card-label">Thailand</div></div>
+              <div class="selector-card" data-value="Other"><div class="selector-card-icon">✈️</div><div class="selector-card-label">Other</div></div>
+            </div>
+            <div class="form-group">
+              <label for="customDest">Or type a custom destination</label>
+              <input type="text" id="customDest" name="customDest" placeholder="e.g. New Zealand, Greece, Kenya...">
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end">
+            <button type="button" class="btn btn-primary" onclick="goToStep(2)">Next: Choose Your Style →</button>
+          </div>
+        </div>
+
+        <!-- ── Step 2: Style ── -->
+        <div id="step2" style="display:none">
+          <div class="builder-section">
+            <h2 class="builder-section-title">What's Your Travel Style?</h2>
+            <p class="builder-section-desc">Select the type of experience that resonates with you most.</p>
+            <div class="selector-group" id="styleSelector">
+              <div class="selector-card" data-value="Luxury Honeymoon"><div class="selector-card-icon">💑</div><div class="selector-card-label">Luxury Honeymoon</div></div>
+              <div class="selector-card" data-value="Family Holiday"><div class="selector-card-icon">👨‍👩‍👧‍👦</div><div class="selector-card-label">Family Holiday</div></div>
+              <div class="selector-card" data-value="Adventure"><div class="selector-card-icon">🧗</div><div class="selector-card-label">Adventure</div></div>
+              <div class="selector-card" data-value="Private Escape"><div class="selector-card-icon">🌅</div><div class="selector-card-label">Private Escape</div></div>
+              <div class="selector-card" data-value="Corporate Travel"><div class="selector-card-icon">💼</div><div class="selector-card-label">Corporate</div></div>
+              <div class="selector-card" data-value="Cruise"><div class="selector-card-icon">🚢</div><div class="selector-card-label">Cruise</div></div>
+              <div class="selector-card" data-value="Wellness Retreat"><div class="selector-card-icon">🧘</div><div class="selector-card-label">Wellness</div></div>
+              <div class="selector-card" data-value="Cultural Tour"><div class="selector-card-icon">🏛️</div><div class="selector-card-label">Cultural</div></div>
+            </div>
+
+            <div style="margin-top:1.5rem">
+              <p style="font-size:0.875rem;font-weight:600;color:var(--color-text);margin-bottom:0.75rem">Add-ons you'd like</p>
+              <div class="tag-list" id="addonTags">
+                <span class="tag">Visa Assistance</span>
+                <span class="tag">Airport Transfers</span>
+                <span class="tag">Travel Insurance</span>
+                <span class="tag">Guided Tours</span>
+                <span class="tag">Photography</span>
+                <span class="tag">Spa &amp; Wellness</span>
+                <span class="tag">Dining Packages</span>
+                <span class="tag">Adventure Sports</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:1rem">
+            <button type="button" class="btn btn-outline" onclick="goToStep(1)">← Back</button>
+            <button type="button" class="btn btn-primary" onclick="goToStep(3)">Next: Dates &amp; Budget →</button>
+          </div>
+        </div>
+
+        <!-- ── Step 3: Dates & Budget ── -->
+        <div id="step3" style="display:none">
+          <div class="builder-section">
+            <h2 class="builder-section-title">When &amp; How Much?</h2>
+            <p class="builder-section-desc">Let us know your preferred travel window and budget so we can tailor the perfect itinerary.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="depDate">Departure Date</label>
+                <input type="date" id="depDate" name="depDate">
+              </div>
+              <div class="form-group">
+                <label for="returnDate">Return Date</label>
+                <input type="date" id="returnDate" name="returnDate">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="travelers">Number of Travelers</label>
+                <select id="travelers" name="travelers">
+                  <option>1 (Solo)</option>
+                  <option>2 (Couple)</option>
+                  <option>3 – 5 (Small Group)</option>
+                  <option>6 – 10 (Large Group)</option>
+                  <option>10+ (Corporate / Group)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="journeyBudget">Budget Range (INR)</label>
+                <select id="journeyBudget" name="journeyBudget">
+                  <option>₹50,000 – ₹1,00,000</option>
+                  <option>₹1,00,000 – ₹3,00,000</option>
+                  <option>₹3,00,000 – ₹5,00,000</option>
+                  <option>₹5,00,000 – ₹10,00,000</option>
+                  <option>₹10,00,000+</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="accommodation">Preferred Accommodation</label>
+              <select id="accommodation" name="accommodation">
+                <option>5-Star Luxury Hotel</option>
+                <option>Boutique Hotel</option>
+                <option>Private Villa</option>
+                <option>Resort</option>
+                <option>Budget-Friendly</option>
+                <option>Mix of Options</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:1rem">
+            <button type="button" class="btn btn-outline" onclick="goToStep(2)">← Back</button>
+            <button type="button" class="btn btn-primary" onclick="goToStep(4)">Next: Final Details →</button>
+          </div>
+        </div>
+
+        <!-- ── Step 4: Submit ── -->
+        <div id="step4" style="display:none">
+          <div class="builder-section">
+            <h2 class="builder-section-title">Almost There!</h2>
+            <p class="builder-section-desc">Just a few more details and we'll have your personalized itinerary ready within 24 hours.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="jFirstName">First Name *</label>
+                <input type="text" id="jFirstName" name="jFirstName" placeholder="Your first name" required>
+              </div>
+              <div class="form-group">
+                <label for="jLastName">Last Name *</label>
+                <input type="text" id="jLastName" name="jLastName" placeholder="Your last name" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="jEmail">Email *</label>
+                <input type="email" id="jEmail" name="jEmail" placeholder="your@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="jPhone">Phone *</label>
+                <input type="tel" id="jPhone" name="jPhone" placeholder="+91 99999 99999" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="specialReqs">Any Special Requests?</label>
+              <textarea id="specialReqs" name="specialReqs" placeholder="Tell us about any dietary requirements, accessibility needs, special occasions, must-see experiences, or anything else…"></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;gap:1rem">
+            <button type="button" class="btn btn-outline" onclick="goToStep(3)">← Back</button>
+            <button type="submit" class="btn btn-primary btn-lg">🚀 Submit My Journey Request</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="section-pad bg-white">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <span class="section-eyebrow">The Process</span>
+        <h2 class="section-title">How It Works</h2>
+        <div class="section-underline centered"></div>
+      </div>
+      <div class="grid-3 feature-grid">
+        <div class="feature-card reveal delay-1" style="text-align:center">
+          <div class="feature-icon" style="margin-inline:auto">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <h3 class="feature-title">1. Share Your Dream</h3>
+          <p class="feature-desc">Fill in the journey builder above with your preferences, dates, and budget.</p>
+        </div>
+        <div class="feature-card reveal delay-2" style="text-align:center">
+          <div class="feature-icon" style="margin-inline:auto">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3 class="feature-title">2. We Craft It (24h)</h3>
+          <p class="feature-desc">Our travel experts design a fully personalized itinerary within 24 hours.</p>
+        </div>
+        <div class="feature-card reveal delay-3" style="text-align:center">
+          <div class="feature-icon" style="margin-inline:auto">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3 class="feature-title">3. You Approve &amp; Go</h3>
+          <p class="feature-desc">Review, refine, and confirm your itinerary. Then simply pack and travel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-logo"><img src="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg" alt="TGV Worldwide Holidays"></div><p class="footer-tagline">Crafting extraordinary travel experiences with elegance and precision since 2009.</p></div>
+        <div><h4 class="footer-heading">Quick Links</h4><ul class="footer-links"><li><a href="experiences.html">Experiences</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="customize-journey.html">Customize</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul class="footer-links"><li><a href="experiences.html">Luxury Honeymoon</a></li><li><a href="experiences.html">Family Holidays</a></li><li><a href="experiences.html">Adventure Tours</a></li><li><a href="experiences.html">Corporate Travel</a></li><li><a href="payment.html">Pay &amp; Book</a></li></ul></div>
+        <div><h4 class="footer-heading">Connect</h4><ul class="footer-links"><li><a href="mailto:info@tgvholidays.com">info@tgvholidays.com</a></li><li><a href="tel:+919999999999">+91 99999 99999</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 TGV Worldwide Holidays Pvt. Ltd. All rights reserved.</p>
+        <nav class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919999999999" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.535 5.849L.06 23.4l5.731-1.5A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.91 0-3.694-.498-5.241-1.37l-.376-.22-3.409.893.908-3.316-.244-.394A9.95 9.95 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg></button>
+  <div class="toast" id="toast" role="alert"><div class="toast-title" id="toastTitle"></div><div class="toast-msg" id="toastMsg"></div></div>
+
+  <script src="assets/js/main.js" defer></script>
+  <script>
+    'use strict';
+    var currentStep = 1;
+
+    function goToStep(n) {
+      // hide current
+      var curr = document.getElementById('step' + currentStep);
+      if (curr) curr.style.display = 'none';
+      // update indicator
+      var oldInd = document.getElementById('step' + currentStep + 'Indicator');
+      if (oldInd) { oldInd.classList.remove('active'); oldInd.classList.add('done'); }
+      // show new
+      currentStep = n;
+      var next = document.getElementById('step' + currentStep);
+      if (next) next.style.display = '';
+      var newInd = document.getElementById('step' + currentStep + 'Indicator');
+      if (newInd) { newInd.classList.remove('done'); newInd.classList.add('active'); }
+      window.scrollTo({ top: document.getElementById('journeyForm').offsetTop - 120, behavior: 'smooth' });
+    }
+
+    // Selector cards single-select
+    ['destSelector', 'styleSelector'].forEach(function(groupId) {
+      var group = document.getElementById(groupId);
+      if (!group) return;
+      group.querySelectorAll('.selector-card').forEach(function(card) {
+        card.addEventListener('click', function() {
+          group.querySelectorAll('.selector-card').forEach(function(c) { c.classList.remove('selected'); });
+          card.classList.add('selected');
+        });
+      });
+    });
+
+    // Form submit
+    document.getElementById('journeyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var btn = this.querySelector('[type="submit"]');
+      var orig = btn.textContent;
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      setTimeout(function() {
+        showToast('Journey Request Sent! ✈️', 'Our travel expert will contact you with a personalized itinerary within 24 hours.');
+        btn.textContent = orig;
+        btn.disabled = false;
+        goToStep(1);
+        document.getElementById('journeyForm').reset();
+        document.querySelectorAll('.selector-card').forEach(function(c) { c.classList.remove('selected'); });
+      }, 1800);
+    });
+  </script>
+</body>
+</html>

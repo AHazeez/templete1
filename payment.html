@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay & Book — TGV Worldwide Holidays</title>
+  <meta name="description" content="Secure payment portal for TGV Worldwide Holidays bookings. Pay your travel booking deposit or full amount easily and securely.">
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:title" content="Pay & Book — TGV Worldwide Holidays">
+  <meta property="og:description" content="Secure payment for your TGV Worldwide Holidays booking.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <style>
+    .payment-layout { display:grid; grid-template-columns:1fr 1.2fr; gap:2.5rem; align-items:start; }
+    @media(max-width:767px) { .payment-layout { grid-template-columns:1fr; } }
+    .booking-summary { background:var(--color-bg-white); border-radius:var(--radius-lg); padding:2rem; box-shadow:var(--shadow-sm); border:1px solid var(--color-border); }
+    .summary-header { font-family:var(--font-serif); font-size:1.25rem; color:var(--color-primary); margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--color-border); }
+    .summary-row { display:flex; justify-content:space-between; align-items:center; padding:0.625rem 0; font-size:0.9375rem; }
+    .summary-row.total { border-top:2px solid var(--color-primary); margin-top:0.5rem; padding-top:1rem; font-weight:700; font-size:1.125rem; color:var(--color-primary); }
+    .summary-label { color:var(--color-text-muted); font-weight:300; }
+    .summary-val { font-weight:500; color:var(--color-text); }
+    .security-badges { display:flex; gap:1rem; margin-top:1.5rem; flex-wrap:wrap; }
+    .security-badge { display:flex; align-items:center; gap:0.375rem; font-size:0.75rem; color:var(--color-text-muted); }
+    .security-badge svg { width:1rem; height:1rem; color:var(--color-accent); }
+    .card-icons { display:flex; gap:0.5rem; margin-bottom:1.5rem; flex-wrap:wrap; }
+    .card-icon-item { padding:0.375rem 0.75rem; border:1px solid var(--color-border); border-radius:0.375rem; font-size:0.75rem; font-weight:600; color:var(--color-text-muted); }
+    .upi-apps { display:grid; grid-template-columns:repeat(4,1fr); gap:0.5rem; margin-bottom:1.5rem; }
+    .upi-app { border:2px solid var(--color-border); border-radius:var(--radius-sm); padding:0.75rem 0.5rem; text-align:center; cursor:pointer; transition:all var(--transition-fast); }
+    .upi-app:hover, .upi-app.selected { border-color:var(--color-primary); background:rgba(90,19,109,0.05); }
+    .upi-app-name { font-size:0.75rem; font-weight:600; margin-top:0.25rem; color:var(--color-text); }
+    .upi-emoji { font-size:1.5rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><img src="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg" alt="TGV Worldwide Holidays Logo"></a>
+      <ul class="nav-links">
+        <li><a href="experiences.html">Experiences</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="customize-journey.html">Customize</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="payment.html" class="btn btn-outline btn-sm active" style="background:var(--color-primary);color:#fff;border-color:var(--color-primary)">Pay Now</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Plan Your Journey</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="mobileNav">
+    <a href="experiences.html">Experiences</a><a href="destinations.html">Destinations</a><a href="customize-journey.html">Customize</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="payment.html" class="btn btn-primary" style="margin-top:1rem">Pay Now</a>
+  </div>
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb" style="display:flex;gap:0.5rem;justify-content:center;margin-bottom:2rem;color:rgba(255,255,255,0.7);font-size:0.875rem;position:relative">
+        <a href="index.html" style="color:var(--color-gold)">Home</a><span style="color:rgba(255,255,255,0.4)">/</span><span>Payment</span>
+      </nav>
+      <p class="page-hero-eyebrow">Secure &amp; Easy</p>
+      <h1 class="page-hero-title">Complete Your<br>Booking</h1>
+      <p class="page-hero-desc">Pay securely online. Multiple payment options available. 100% safe and encrypted.</p>
+    </div>
+  </section>
+
+  <!-- ── PAYMENT SECTION ── -->
+  <section class="section-pad bg-cream">
+    <div class="container">
+      <div class="payment-layout">
+
+        <!-- Booking Summary -->
+        <div class="reveal">
+          <div class="booking-summary">
+            <h2 class="summary-header">Booking Summary</h2>
+
+            <div style="background:var(--color-gold-light);border-radius:var(--radius-md);padding:1rem;margin-bottom:1.5rem">
+              <div style="font-size:0.75rem;color:var(--color-accent);font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.375rem">Package</div>
+              <div style="font-family:var(--font-serif);font-size:1.25rem;color:var(--color-primary)">Luxury Maldives Escape</div>
+              <div style="font-size:0.875rem;color:var(--color-text-muted);font-weight:300">7 nights · 2 Adults · Overwater Villa</div>
+            </div>
+
+            <div class="summary-row"><span class="summary-label">Package Price</span><span class="summary-val">₹4,50,000</span></div>
+            <div class="summary-row"><span class="summary-label">Flights (Return)</span><span class="summary-val">₹80,000</span></div>
+            <div class="summary-row"><span class="summary-label">Transfers</span><span class="summary-val">₹15,000</span></div>
+            <div class="summary-row"><span class="summary-label">Travel Insurance</span><span class="summary-val">₹5,000</span></div>
+            <div class="summary-row"><span class="summary-label">TGV Service Fee</span><span class="summary-val">₹10,000</span></div>
+            <div class="summary-row total"><span>Total Amount</span><span>₹5,60,000</span></div>
+
+            <div style="background:var(--color-bg);border-radius:var(--radius-sm);padding:1rem;margin-top:1.5rem">
+              <div style="font-size:0.75rem;font-weight:600;color:var(--color-primary);margin-bottom:0.5rem">💡 Pay in Installments</div>
+              <div style="font-size:0.875rem;color:var(--color-text-muted);font-weight:300">Pay 25% now (₹1,40,000) to confirm booking. Balance due 30 days before travel.</div>
+            </div>
+
+            <div class="security-badges">
+              <div class="security-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                SSL Secured
+              </div>
+              <div class="security-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                256-bit Encryption
+              </div>
+              <div class="security-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                PCI Compliant
+              </div>
+            </div>
+          </div>
+
+          <!-- Need help? -->
+          <div style="background:var(--color-primary);border-radius:var(--radius-lg);padding:1.5rem;margin-top:1.5rem;color:#fff">
+            <div style="font-family:var(--font-serif);font-size:1.125rem;margin-bottom:0.5rem">Need Help?</div>
+            <p style="font-size:0.875rem;color:rgba(255,255,255,0.8);font-weight:300;margin-bottom:1rem">Our team is available to assist with your payment.</p>
+            <div style="display:flex;flex-direction:column;gap:0.5rem">
+              <a href="tel:+919999999999" style="color:var(--color-gold);font-size:0.9375rem">📞 +91 99999 99999</a>
+              <a href="https://wa.me/919999999999" target="_blank" style="color:var(--color-gold);font-size:0.9375rem">💬 WhatsApp Support</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Form -->
+        <div class="reveal delay-2">
+          <div class="payment-card">
+            <h3 style="font-family:var(--font-serif);font-size:1.5rem;color:var(--color-primary);margin-bottom:0.5rem">Payment Details</h3>
+            <p style="color:var(--color-text-muted);font-size:0.9375rem;margin-bottom:2rem;font-weight:300">Choose your preferred payment method below.</p>
+
+            <!-- Payment Method Options -->
+            <div class="payment-options">
+              <div class="payment-option active" data-method="card">
+                <span class="payment-option-icon">💳</span>
+                <span class="payment-option-label">Credit / Debit Card</span>
+              </div>
+              <div class="payment-option" data-method="netbanking">
+                <span class="payment-option-icon">🏦</span>
+                <span class="payment-option-label">Net Banking</span>
+              </div>
+              <div class="payment-option" data-method="upi">
+                <span class="payment-option-icon">📱</span>
+                <span class="payment-option-label">UPI</span>
+              </div>
+              <div class="payment-option" data-method="emi">
+                <span class="payment-option-icon">📅</span>
+                <span class="payment-option-label">EMI</span>
+              </div>
+            </div>
+
+            <form id="paymentForm" novalidate>
+
+              <!-- Card Fields -->
+              <div data-payment-fields="card">
+                <div class="card-icons">
+                  <span class="card-icon-item">VISA</span>
+                  <span class="card-icon-item">Mastercard</span>
+                  <span class="card-icon-item">Amex</span>
+                  <span class="card-icon-item">Rupay</span>
+                </div>
+                <div class="form-group">
+                  <label for="cardName">Cardholder Name *</label>
+                  <input type="text" id="cardName" name="cardName" placeholder="Name as on card" autocomplete="cc-name">
+                </div>
+                <div class="form-group">
+                  <label for="cardNumber">Card Number *</label>
+                  <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="expiry">Expiry Date *</label>
+                    <input type="text" id="expiry" name="expiry" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp">
+                  </div>
+                  <div class="form-group">
+                    <label for="cvv">CVV *</label>
+                    <input type="text" id="cvv" name="cvv" placeholder="•••" maxlength="4" autocomplete="cc-csc">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Net Banking Fields -->
+              <div data-payment-fields="netbanking" style="display:none">
+                <div class="form-group">
+                  <label for="bankSelect">Select Your Bank *</label>
+                  <select id="bankSelect" name="bankSelect">
+                    <option value="">Choose a bank</option>
+                    <option>State Bank of India</option>
+                    <option>HDFC Bank</option>
+                    <option>ICICI Bank</option>
+                    <option>Axis Bank</option>
+                    <option>Kotak Mahindra Bank</option>
+                    <option>Punjab National Bank</option>
+                    <option>Bank of Baroda</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- UPI Fields -->
+              <div data-payment-fields="upi" style="display:none">
+                <p style="font-size:0.875rem;color:var(--color-text-muted);margin-bottom:1rem;font-weight:300">Choose your UPI app</p>
+                <div class="upi-apps">
+                  <div class="upi-app"><div class="upi-emoji">🟣</div><div class="upi-app-name">PhonePe</div></div>
+                  <div class="upi-app"><div class="upi-emoji">🟡</div><div class="upi-app-name">Google Pay</div></div>
+                  <div class="upi-app"><div class="upi-emoji">🔵</div><div class="upi-app-name">Paytm</div></div>
+                  <div class="upi-app"><div class="upi-emoji">🟠</div><div class="upi-app-name">BHIM</div></div>
+                </div>
+                <div class="form-group">
+                  <label for="upiId">UPI ID *</label>
+                  <input type="text" id="upiId" name="upiId" placeholder="yourname@upi">
+                </div>
+              </div>
+
+              <!-- EMI Fields -->
+              <div data-payment-fields="emi" style="display:none">
+                <div class="form-group">
+                  <label for="emiBank">Select Bank for EMI *</label>
+                  <select id="emiBank" name="emiBank">
+                    <option value="">Choose EMI bank</option>
+                    <option>HDFC Bank</option>
+                    <option>ICICI Bank</option>
+                    <option>Axis Bank</option>
+                    <option>Kotak Bank</option>
+                    <option>SBI Card</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="emiTenure">EMI Tenure *</label>
+                  <select id="emiTenure" name="emiTenure">
+                    <option>3 months (No Cost)</option>
+                    <option>6 months (No Cost)</option>
+                    <option>9 months</option>
+                    <option>12 months</option>
+                    <option>18 months</option>
+                    <option>24 months</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Payer Info -->
+              <div style="border-top:1px solid var(--color-border);padding-top:1.5rem;margin-top:0.5rem">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="payerName">Your Name *</label>
+                    <input type="text" id="payerName" name="payerName" placeholder="Full name" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="payerEmail">Email *</label>
+                    <input type="email" id="payerEmail" name="payerEmail" placeholder="your@email.com" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="bookingRef">Booking Reference</label>
+                  <input type="text" id="bookingRef" name="bookingRef" placeholder="e.g. TGV-2026-001 (from your confirmation email)">
+                </div>
+                <div class="form-group">
+                  <label for="payAmount">Amount to Pay (₹) *</label>
+                  <input type="number" id="payAmount" name="payAmount" placeholder="e.g. 140000" required min="1">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1.0625rem;padding:1.125rem;font-weight:600;margin-top:0.5rem">
+                🔒 Pay Securely Now
+              </button>
+
+              <p style="text-align:center;font-size:0.8125rem;color:var(--color-text-muted);margin-top:1rem;font-weight:300">
+                Your payment is encrypted and processed securely. By paying, you agree to our <a href="#" style="color:var(--color-primary)">Terms of Service</a>.
+              </p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-logo"><img src="assets/images/WhatsApp_Image_2026-06-18_at_4.48.14_PM_1781851255225.jpeg" alt="TGV Worldwide Holidays"></div><p class="footer-tagline">Crafting extraordinary travel experiences with elegance and precision since 2009.</p></div>
+        <div><h4 class="footer-heading">Quick Links</h4><ul class="footer-links"><li><a href="experiences.html">Experiences</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="customize-journey.html">Customize</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul class="footer-links"><li><a href="experiences.html">Luxury Honeymoon</a></li><li><a href="experiences.html">Family Holidays</a></li><li><a href="experiences.html">Adventure Tours</a></li><li><a href="experiences.html">Corporate Travel</a></li></ul></div>
+        <div><h4 class="footer-heading">Connect</h4><ul class="footer-links"><li><a href="mailto:info@tgvholidays.com">info@tgvholidays.com</a></li><li><a href="tel:+919999999999">+91 99999 99999</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 TGV Worldwide Holidays Pvt. Ltd. All rights reserved.</p>
+        <nav class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919999999999" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.535 5.849L.06 23.4l5.731-1.5A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.91 0-3.694-.498-5.241-1.37l-.376-.22-3.409.893.908-3.316-.244-.394A9.95 9.95 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg></button>
+  <div class="toast" id="toast" role="alert"><div class="toast-title" id="toastTitle"></div><div class="toast-msg" id="toastMsg"></div></div>
+
+  <script src="assets/js/main.js" defer></script>
+  <script>
+    // UPI app selection
+    document.querySelectorAll('.upi-app').forEach(function(app) {
+      app.addEventListener('click', function() {
+        document.querySelectorAll('.upi-app').forEach(function(a) { a.classList.remove('selected'); });
+        app.classList.add('selected');
+      });
+    });
+    // Card number formatting
+    var cardInput = document.getElementById('cardNumber');
+    if (cardInput) {
+      cardInput.addEventListener('input', function() {
+        var v = this.value.replace(/\D/g, '').substring(0, 16);
+        this.value = v.replace(/(.{4})/g, '$1 ').trim();
+      });
+    }
+    // Expiry formatting
+    var expInput = document.getElementById('expiry');
+    if (expInput) {
+      expInput.addEventListener('input', function() {
+        var v = this.value.replace(/\D/g, '').substring(0, 4);
+        if (v.length >= 2) v = v.substring(0, 2) + ' / ' + v.substring(2);
+        this.value = v;
+      });
+    }
+  </script>
+</body>
+</html>
